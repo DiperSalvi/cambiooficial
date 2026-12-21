@@ -131,6 +131,10 @@ def fabricar(tc, actualizado):
         open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{BASE}/{'' if p == 'index.html' else p}</loc></url>\n" for p in pages) + "</urlset>\n")
         open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
     open(os.path.join(OUT, ".nojekyll"), "w").write("")
+    # archivos de verificación (Google Search Console, etc.)
+    import glob
+    for f in glob.glob("google*.html"):
+        shutil.copy(f, OUT)
     return len(pages), last
 
 if __name__ == "__main__":
